@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     if (body.slug?.current) tags.add(`${body._type}:${body.slug.current}`)
     if (body._type === 'siteSettings') tags.add('homepage')
 
-    tags.forEach((tag) => revalidateTag(tag))
+    tags.forEach((tag) => revalidateTag(tag, 'max'))
 
     return NextResponse.json({ revalidated: Array.from(tags), now: Date.now() })
   } catch (err) {
