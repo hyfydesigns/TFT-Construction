@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { sanityFetch } from '@/lib/sanity/fetch'
 import { allServicesQuery } from '@/lib/sanity/queries'
@@ -34,7 +35,9 @@ export default async function ServicesPage() {
         </p>
       </header>
 
-      <ServicesFilterableGrid services={services} />
+      <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-xl bg-charcoal-50" />}>
+        <ServicesFilterableGrid services={services} />
+      </Suspense>
     </Container>
   )
 }
