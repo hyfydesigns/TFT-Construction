@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white text-charcoal-800 antialiased;
+    /* Reserve space for iOS safe area + sticky mobile CTA bar */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-charcoal-950;
+  }
+  ::selection {
+    @apply bg-brand-red text-white;
+  }
+  /* Better focus rings for keyboard nav */
+  :focus-visible {
+    @apply outline-none;
+  }
+  /* Reduce motion for those who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .prose-brand {
+    @apply prose prose-neutral max-w-none
+      prose-headings:font-display prose-headings:text-charcoal-950
+      prose-a:text-brand-red prose-a:no-underline hover:prose-a:underline
+      prose-strong:text-charcoal-950
+      prose-p:text-charcoal-700
+      prose-img:rounded-lg;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
